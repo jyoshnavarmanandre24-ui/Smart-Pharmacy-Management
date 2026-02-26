@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Dashboard</h2>
+
+<p>Welcome to Smart Pharmacy Dashboard.</p>
+
+<style>
+    .dashboard-container {
+        display: flex;
+        gap: 20px;
+        margin-top: 20px;
+    }
+    .card {
+        background: white;
+        padding: 20px;
+        width: 200px;
+        border-radius: 10px;
+        box-shadow: 0 0 5px #ccc;
+        text-align: center;
+    }
+    .card h1, .card p {
+        font-size: 32px;
+        margin-top: 10px;
+        font-weight: bold;
+    }
+</style>
+
+<div class="dashboard-container">
+
+    <div class="card">
+        <h3>Total Medicines</h3>
+        <p>{{ total_medicines }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Sales</h3>
+        <p>{{ total_sales }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Employees</h3>
+        <p>{{ total_employees }}</p>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Pharmacy</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f2f6fc;
+        }
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background: #0a3d62;
+            color: white;
+            position: fixed;
+            padding-top: 20px;
+        }
+        .sidebar a {
+            display: block;
+            padding: 14px 20px;
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+        }
+        .sidebar a:hover {
+            background: #3c6382;
+        }
+        .main {
+            margin-left: 220px;
+            padding: 20px;
+        }
+        .header {
+            background: white;
+            padding: 15px;
+            font-size: 22px;
+            border-bottom: 1px solid #ddd;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        table th, table td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+        input, select {
+            padding: 10px;
+            width: 60%;
+            margin-bottom: 15px;
+        }
+        button {
+            background: #0a3d62;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #3c6382;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2 style="text-align:center;">Pharmacy</h2>
+        <a href="/dashboard/">Dashboard</a>
+        <a href="/add-medicine/">Add Medicine</a>
+        <a href="/stock/">Stock</a>
+        <a href="/sell-medicine/">Sell Medicine</a>
+        <a href="/sales-report/">Sales Report</a>
+        <a href="/employees/">Employees</a>
+        <a href="/logout/">Logout</a>
+    </div>
+
+    <div class="main">
+        <div class="header">
+            Smart Pharmacy Management System
+        </div>
+
+        {% block content %}{% endblock %}
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Sell Medicine</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <select name="medicine_id" required>
+        <option value="">Select Medicine</option>
+        {% for m in medicines %}
+        <option value="{{ m.id }}">
+            {{ m.name }} - ₹{{ m.price }} ({{ m.quantity }} left)
+        </option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    <input type="number" name="quantity" placeholder="Quantity" min="1" required><br><br>
+
+    <button type="submit">Sell</button>
+
+    {% if error %}
+        <p style="color:red;">{{ error }}</p>
+    {% endif %}
+</form>
+{% endblock %}

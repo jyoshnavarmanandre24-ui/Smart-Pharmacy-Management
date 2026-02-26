@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Sales Report</h2>
+
+<table>
+    <tr>
+        <th>Medicine</th>
+        <th>Quantity Sold</th>
+        <th>Total Price</th>
+        <th>Sale Date</th>
+    </tr>
+
+    {% for s in sales %}
+    <tr>
+        <td>{{ s.medicine.name }}</td>
+        <td>{{ s.quantity_sold }}</td>
+        <td>{{ s.total_price }}</td>
+        <td>{{ s.sale_date }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Employee Management</h2>
+
+<button onclick="document.getElementById('addBox').style.display='block'"
+        style="padding:8px 12px; background:green; color:#fff; border:none; border-radius:5px;">
+    + Add Employee
+</button>
+
+<br><br>
+
+{% if messages %}
+    {% for msg in messages %}
+        <p style="color:red;">{{ msg }}</p>
+    {% endfor %}
+{% endif %}
+
+<table border="1" width="100%" cellpadding="10">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Role</th>
+        <th>Salary</th>
+        <th>Email</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for emp in employees %}
+    <tr>
+        <td>{{ emp.id }}</td>
+        <td>{{ emp.name }}</td>
+        <td>{{ emp.role }}</td>
+        <td>{{ emp.salary }}</td>
+        <td>{{ emp.email }}</td>
+        <td>
+            <button onclick="openEditForm('{{ emp.id }}','{{ emp.name }}','{{ emp.role }}','{{ emp.salary }}','{{ emp.email }}')"
+                    style="padding:6px 10px; background:orange; color:#fff;">
+                Edit
+            </button>
+
+            <form method="POST" action="{% url 'delete_employee' emp.id %}" style="display:inline;">
+                {% csrf_token %}
+                <input type="hidden" name="delete_employee" value="1">
+                <button onclick="return confirm('Delete employee?')"
+                        style="padding:6px 10px; background:red; color:#fff;">
+                    Delete
+                </button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<!-- Add Employee -->
+<div id="addBox" style="width:400px; padding:20px; background:white; border:2px solid black;
+                         position:fixed; top:5%; left:50%; transform:translateX(-50%); display:none;">
+    <h3>Add Employee</h3>
+    <form method="POST" action="{% url 'add_employee' %}">
+        {% csrf_token %}
+        <input type="hidden" name="add_employee" value="1">
+
+        <label>Name:</label><br>
+        <input type="text" name="name" required><br><br>
+
+        <label>Role:</label><br>
+        <input type="text" name="role" required><br><br>
+
+        <label>Salary:</label><br>
+        <input type="number" name="salary" required><br><br>
+
+        <label>Email:</label><br>
+        <input type="email" name="email" required><br><br>
+
+        <button type="submit" style="background:green; color:white;">Add</button>
+        <button type="button" onclick="document.getElementById('addBox').style.display='none'"
+                style="background:red; color:white;">Cancel</button>
+    </form>
+</div>
+
+<!-- Edit Employee -->
+<div id="editBox" style="width:400px; padding:20px; background:white; border:2px solid black;
+                         position:fixed; top:5%; left:50%; transform:translateX(-50%); display:none;">
+    <h3>Edit Employee</h3>
+    <form method="POST" id="editForm">
+        {% csrf_token %}
+        <input type="hidden" name="edit_employee" value="1">
+
+        <label>Name:</label><br>
+        <input type="text" name="name" id="edit_name" required><br><br>
+
+        <label>Role:</label><br>
+        <input type="text" name="role" id="edit_role" required><br><br>
+
+        <label>Salary:</label><br>
+        <input type="number" name="salary" id="edit_salary" required><br><br>
+
+        <label>Email:</label><br>
+        <input type="email" name="email" id="edit_email" required><br><br>
+
+        <button type="submit" style="background:orange; color:white;">Update</button>
+        <button type="button" onclick="document.getElementById('editBox').style.display='none'"
+                style="background:red; color:white;">Cancel</button>
+    </form>
+</div>
+
+<script>
+function openEditForm(id, name, role, salary, email){
+    document.getElementById('editBox').style.display='block';
+    document.getElementById('editForm').action = `/edit-employee/${id}/`;
+    document.getElementById('edit_name').value = name;
+    document.getElementById('edit_role').value = role;
+    document.getElementById('edit_salary').value = salary;
+    document.getElementById('edit_email').value = email;
+}
+</script>
+
+{% endblock %}
